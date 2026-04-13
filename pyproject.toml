@@ -1,0 +1,77 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "akg-local"
+version = "0.1.0"
+description = "Agentic Knowledge Graph — solve Context Bloat in multi-agent LLM pipelines using an Atomic Dual-Brain Paradigm with zero-loss reasoning."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [
+    {name = "Mashhood Siddiqui"},
+]
+keywords = [
+    "agentic",
+    "knowledge-graph",
+    "llm",
+    "multi-agent",
+    "langchain",
+    "langgraph",
+    "neo4j",
+    "context-management",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "neo4j>=5.0",
+    "networkx>=3.0",
+    "langchain-core>=0.2",
+    "langgraph>=0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "ruff>=0.4",
+    "mypy>=1.0",
+    "build>=1.0",
+    "twine>=5.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/mashhoodsiddiqui/akg-local"
+Repository = "https://github.com/mashhoodsiddiqui/akg-local"
+Issues = "https://github.com/mashhoodsiddiqui/akg-local/issues"
+Documentation = "https://github.com/mashhoodsiddiqui/akg-local#readme"
+
+[tool.setuptools.packages.find]
+include = ["akg_local*"]
+
+[tool.ruff]
+target-version = "py310"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
